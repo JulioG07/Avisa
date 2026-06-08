@@ -1,0 +1,59 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.button {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  transition:
+    background var(--duration-short) var(--ease-move),
+    transform var(--duration-micro) var(--ease-move);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+/* Listening state — pulse + lighter bg */
+.listening {
+  background: var(--color-accent);
+  animation: mic-pulse 1.5s ease-out infinite;
+}
+
+/* Processing state */
+.processing {
+  background: var(--color-text-muted);
+}
+
+/* Error state */
+.error {
+  background: var(--color-error);
+}
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.01em;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
